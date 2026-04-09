@@ -1,5 +1,6 @@
 """
 Módulo de gerenciamento de notas
+Versão 2.0 - Com relatório de desempenho
 """
 
 notas = {}
@@ -19,3 +20,18 @@ def calcular_media():
         return
     media = sum(notas[ra]) / len(notas[ra])
     print(f"Média do aluno RA {ra}: {media:.2f}")
+    return media
+
+def gerar_relatorio():
+    """Gera relatório de desempenho de todos os alunos"""
+    if not notas:
+        print("Nenhuma nota registrada no sistema.")
+        return
+    print("\n" + "=" * 50)
+    print("   RELATÓRIO DE DESEMPENHO ACADÊMICO")
+    print("=" * 50)
+    for ra, lista_notas in notas.items():
+        media = sum(lista_notas) / len(lista_notas)
+        situacao = "APROVADO" if media >= 6.0 else "REPROVADO"
+        print(f"RA: {ra} | Média: {media:.2f} | Situação: {situacao}")
+    print("=" * 50)
