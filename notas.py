@@ -1,12 +1,20 @@
 """
 Módulo de gerenciamento de notas
+Atualização: validação de entrada
 """
 
 notas = {}
 
 def registrar_nota():
     ra = input("RA do aluno: ")
-    nota = float(input("Nota: "))
+    try:
+        nota = float(input("Nota (0 a 10): "))
+        if nota < 0 or nota > 10:
+            print("Erro: a nota deve estar entre 0 e 10.")
+            return
+    except ValueError:
+        print("Erro: valor inválido para nota.")
+        return
     if ra not in notas:
         notas[ra] = []
     notas[ra].append(nota)
